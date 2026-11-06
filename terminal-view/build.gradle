@@ -1,0 +1,33 @@
+// Vendored from termux/termux-app terminal-view (Apache-2.0), commit 8629e632fcb95da272221be327db653fb24befe9.
+// Adapted for cipher-mobile: project.properties/version reads replaced with concrete values,
+// maven-publish/sourceJar blocks removed. See THIRD_PARTY_NOTICES.md.
+apply plugin: 'com.android.library'
+
+android {
+    namespace "com.termux.view"
+
+    compileSdkVersion 36
+
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 28
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation "androidx.annotation:annotation:1.9.0"
+    api project(":terminal-emulator")
+    testImplementation "junit:junit:4.13.2"
+}
